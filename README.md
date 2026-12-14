@@ -269,6 +269,7 @@ MIT — use it however you want.
 
 [Sohaib Thiab](https://sohaibthiab.me) — Former CPO, now building AI products in public.
 
+- [Ruling](https://ruling.so/about#mcp) — Independent reviews, pricing, and comparisons for AI agents (remote MCP server: `https://ruling.so/mcp`)
 - [Mastering Product HQ](https://masteringproducthq.com) — Weekly writing on product leadership
 
 **Want connected strategy execution?** [GetVelocity.ai](https://getvelocity.ai) takes these frameworks further — connecting your OKRs to Jira, Linear, and ClickUp with AI-powered monitoring and real-time velocity tracking.
