@@ -7,8 +7,8 @@ and understand what users are actually trying to accomplish.
 from typing import Annotated
 from pydantic import Field
 
-from app import mcp
-from schemas.models import (
+from strategy_mcp.app import mcp
+from strategy_mcp.schemas.models import (
     AssumptionInput,
     AssumptionResult,
     AssumptionMapOutput,

@@ -6,18 +6,23 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ["3.11", "3.12"]
+        python-version: ["3.11", "3.12", "3.13"]
+    env:
+      UV_PYTHON: ${{ matrix.python-version }}
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install uv
-        uses: astral-sh/setup-uv@v4
+        uses: astral-sh/setup-uv@v10.4.2
 
       - name: Set up Python ${{ matrix.python-version }}
         run: uv python install ${{ matrix.python-version }}
@@ -27,3 +32,38 @@ jobs:
 
       - name: Run tests
         run: uv run pytest tests/ -v
+
+      - name: Build wheel
+        run: uv build
+
+      - name: Smoke-test the built wheel
+        run: |
+          tmp="$(mktemp -d)"
+          wheel="$(echo "$GITHUB_WORKSPACE"/dist/*.whl)"
+          cd "$tmp"
+          uv run --isolated --no-project --with "$wheel" strategy-mcp --version
+          uv run --isolated --no-project --with "$wheel" python - <<'PY'
+          import asyncio
+          from strategy_mcp.server import mcp
+
+          expected = {
+              "rice_score",
+              "assumption_map",
+              "jobs_to_be_done",
+              "competitive_position",
+              "business_model_review",
+              "tam_sam_som",
+              "pricing_strategy",
+              "okr_generator",
+              "initiative_scoper",
+              "wardley_assessment",
+              "hypothesis_builder",
+              "decision_log_entry",
+          }
+          names = {tool.name for tool in asyncio.run(mcp.list_tools())}
+          missing = expected - names
+          extra = names - expected
+          if missing or extra:
+              raise SystemExit(f"tool mismatch missing={sorted(missing)} extra={sorted(extra)}")
+          print(f"imported {len(names)} tools from the built wheel")
+          PY

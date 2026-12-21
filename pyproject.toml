@@ -14,18 +14,19 @@ dependencies = [
     "pydantic>=2.0.0",
 ]
 
-[project.optional-dependencies]
-dev = [
-    "pytest>=8.0.0",
-]
+[project.scripts]
+strategy-mcp = "strategy_mcp.server:main"
 
 [project.urls]
 Homepage = "https://github.com/sohaibt/strategy-mcp"
 Repository = "https://github.com/sohaibt/strategy-mcp"
 Issues = "https://github.com/sohaibt/strategy-mcp/issues"
 
+[dependency-groups]
+dev = ["pytest>=8.0.0"]
+
 [tool.hatch.build.targets.wheel]
-packages = ["tools", "schemas"]
+packages = ["strategy_mcp"]
 
 [build-system]
 requires = ["hatchling"]
