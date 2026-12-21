@@ -37,7 +37,7 @@ strategy-mcp is published on [PyPI](https://pypi.org/project/strategy-mcp/) — 
 ### Claude Code
 
 ```bash
-claude mcp add strategy-mcp -- uv run --with strategy-mcp python server.py
+claude mcp add strategy-mcp -- uvx strategy-mcp
 ```
 
 ### Cursor
@@ -48,8 +48,8 @@ Add to your Cursor MCP settings (`.cursor/mcp.json`):
 {
   "mcpServers": {
     "strategy-mcp": {
-      "command": "uv",
-      "args": ["run", "--with", "strategy-mcp", "python", "server.py"]
+      "command": "uvx",
+      "args": ["strategy-mcp"]
     }
   }
 }
@@ -63,8 +63,8 @@ Add to your Cline MCP settings:
 {
   "mcpServers": {
     "strategy-mcp": {
-      "command": "uv",
-      "args": ["run", "--with", "strategy-mcp", "python", "server.py"]
+      "command": "uvx",
+      "args": ["strategy-mcp"]
     }
   }
 }
@@ -74,6 +74,7 @@ Add to your Cline MCP settings:
 
 ```bash
 pip install strategy-mcp
+strategy-mcp
 ```
 
 ### Run locally (development)
@@ -203,13 +204,13 @@ Your AI Assistant (Claude/Cursor/Cline)
         ▼
   strategy-mcp server (FastMCP)
         │
-        ├── tools/prioritization.py    → RICE scoring
-        ├── tools/discovery.py         → Assumption map, JTBD
-        ├── tools/positioning.py       → Competitive positioning
-        ├── tools/business_model.py    → BMC, TAM/SAM/SOM, Pricing
-        ├── tools/execution.py         → OKR generator, Initiative scoper
-        ├── tools/advanced.py          → Wardley assessment, Hypothesis builder
-        └── tools/governance.py        → Decision log
+        ├── strategy_mcp/tools/prioritization.py    → RICE scoring
+        ├── strategy_mcp/tools/discovery.py         → Assumption map, JTBD
+        ├── strategy_mcp/tools/positioning.py       → Competitive positioning
+        ├── strategy_mcp/tools/business_model.py    → BMC, TAM/SAM/SOM, Pricing
+        ├── strategy_mcp/tools/execution.py         → OKR generator, Initiative scoper
+        ├── strategy_mcp/tools/advanced.py          → Wardley assessment, Hypothesis builder
+        └── strategy_mcp/tools/governance.py        → Decision log
 ```
 
 ---
@@ -228,19 +229,22 @@ All 12 tools have happy-path and edge-case tests (24 tests total).
 
 ```
 strategy-mcp/
-├── server.py              # MCP server entry point
-├── tools/
-│   ├── prioritization.py  # RICE score
-│   ├── discovery.py       # Assumption map, JTBD
-│   ├── positioning.py     # Competitive positioning
-│   ├── business_model.py  # BMC, TAM/SAM/SOM, Pricing
-│   ├── execution.py       # OKR generator, Initiative scoper
-│   ├── advanced.py        # Wardley assessment, Hypothesis builder
-│   └── governance.py      # Decision log
-├── schemas/
-│   └── models.py          # Pydantic models for all inputs/outputs
+├── server.py                 # Backwards-compatible local entry point
+├── strategy_mcp/
+│   ├── server.py             # MCP server and CLI entry point
+│   ├── tools/
+│   │   ├── prioritization.py # RICE score
+│   │   ├── discovery.py      # Assumption map, JTBD
+│   │   ├── positioning.py    # Competitive positioning
+│   │   ├── business_model.py # BMC, TAM/SAM/SOM, Pricing
+│   │   ├── execution.py      # OKR generator, Initiative scoper
+│   │   ├── advanced.py       # Wardley assessment, Hypothesis builder
+│   │   └── governance.py     # Decision log
+│   └── schemas/
+│       └── models.py         # Pydantic models for all inputs/outputs
 ├── tests/
-│   └── test_tools.py      # 24 tests across all 12 tools
+│   ├── test_tools.py         # 24 tests across all 12 tools
+│   └── test_server.py        # registration, CLI, and shim checks
 └── pyproject.toml
 ```
 

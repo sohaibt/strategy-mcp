@@ -7,8 +7,8 @@ using structured frameworks that turn hand-wavy strategy into concrete analysis.
 from typing import Annotated
 from pydantic import Field
 
-from app import mcp
-from schemas.models import (
+from strategy_mcp.app import mcp
+from strategy_mcp.schemas.models import (
     BmcComponentAssessment,
     BusinessModelReviewOutput,
     MarketTier,

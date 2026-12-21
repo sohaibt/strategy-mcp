@@ -7,8 +7,8 @@ that future-you will actually thank present-you for writing down.
 from typing import Annotated
 from pydantic import Field
 
-from app import mcp
-from schemas.models import DecisionLogEntryOutput
+from strategy_mcp.app import mcp
+from strategy_mcp.schemas.models import DecisionLogEntryOutput
 
 
 # ---------------------------------------------------------------------------

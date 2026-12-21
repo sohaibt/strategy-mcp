@@ -4,19 +4,14 @@ Each test uses a realistic product scenario and validates output structure.
 """
 
 import json
-import sys
-from pathlib import Path
 
-# Add project root to path so imports work
-sys.path.insert(0, str(Path(__file__).parent.parent))
-
-from tools.prioritization import rice_score
-from tools.discovery import assumption_map, jobs_to_be_done
-from tools.positioning import competitive_position
-from tools.business_model import business_model_review, tam_sam_som, pricing_strategy
-from tools.execution import okr_generator, initiative_scoper
-from tools.advanced import wardley_assessment, hypothesis_builder
-from tools.governance import decision_log_entry
+from strategy_mcp.tools.prioritization import rice_score
+from strategy_mcp.tools.discovery import assumption_map, jobs_to_be_done
+from strategy_mcp.tools.positioning import competitive_position
+from strategy_mcp.tools.business_model import business_model_review, tam_sam_som, pricing_strategy
+from strategy_mcp.tools.execution import okr_generator, initiative_scoper
+from strategy_mcp.tools.advanced import wardley_assessment, hypothesis_builder
+from strategy_mcp.tools.governance import decision_log_entry
 
 
 def _parse(result: str) -> dict:

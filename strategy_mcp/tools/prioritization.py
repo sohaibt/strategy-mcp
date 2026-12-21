@@ -7,8 +7,8 @@ A widely-used prioritization framework that turns gut feelings into comparable s
 from typing import Annotated
 from pydantic import Field
 
-from app import mcp
-from schemas.models import RiceScoreOutput
+from strategy_mcp.app import mcp
+from strategy_mcp.schemas.models import RiceScoreOutput
 
 
 @mcp.tool
